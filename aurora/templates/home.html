@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h4 class="card-title">Aurora IoT: Enter Sensor Values for Air Quality Prediction</h4>
+<small class="text-danger">Please enter actual telemetry values from your ESP32 modules (integers or floats).</small>
+<hr>
+    <form action="{{ url_for('predict')}}" method="POST">
+        <div class="form-group">
+            <label for="Temperature">Ambient Temperature (°C)</label>
+            <input type="number" name="Temperature" step="0.1" class="form-control" id="Temperature" placeholder="e.g. 26.5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Humidity">Relative Humidity (%)</label>
+            <input type="number" name="Humidity" step="0.1" class="form-control" id="Humidity" placeholder="e.g. 55.0" min="0" max="100" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Gas_Level">Hazardous Gas Level (PPM)</label>
+            <input type="number" name="Gas_Level" step="1" class="form-control" id="Gas_Level" placeholder="e.g. 120" required>
+        </div>
+
+        <input type="submit" class="btn btn-primary btn-lg" value="Predict Air Safety">
+        <input type="reset" class="btn btn-info btn-lg" value="Reset Fields">
+    </form>
+{% endblock content %}
